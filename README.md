@@ -4,17 +4,42 @@ A professional, production-ready RESTful Todo API built with TypeScript and Expr
 
 ## Features
 
+### Core Functionality
 - **Full CRUD Operations**: Create, Read, Update, and Delete todos
+- **Statistics Endpoint**: Track completed vs pending todos
 - **Type Safety**: Written in TypeScript with strict type checking
 - **Proper Architecture**: Organized with MVC pattern (Models, Controllers, Routes)
-- **Input Validation**: Request validation with detailed error messages
+
+### API & Documentation
+- **Swagger/OpenAPI**: Interactive API documentation at `/api-docs`
+- **Request ID Tracking**: Unique ID for each request for tracing
+- **RESTful Design**: Clean, intuitive API endpoints
+
+### Security & Performance
+- **Security Headers**: Helmet.js for secure HTTP headers
+- **CORS Support**: Cross-Origin Resource Sharing enabled
+- **Rate Limiting**: Protection against abuse and DDoS
+- **Compression**: Gzip compression for responses
+- **Input Validation**: Comprehensive request validation with detailed error messages
+
+### Monitoring & Logging
+- **Structured Logging**: JSON-formatted logs for easy parsing
+- **Request Logging**: Automatic logging of all requests
 - **Error Handling**: Centralized error handling middleware
-- **Logging**: Structured JSON logging for better observability
-- **Security**: Helmet.js for security headers, CORS support
+- **Health Check**: Endpoint for monitoring service status
+
+### Development & Quality
 - **Testing**: Comprehensive test suite with Jest and Supertest
 - **Code Quality**: ESLint and Prettier for consistent code style
+- **Pre-commit Hooks**: Husky and lint-staged for automatic code quality checks
+- **CI/CD Pipeline**: GitHub Actions for automated testing and deployment
 - **Environment Configuration**: Dotenv for environment variables
-- **Statistics Endpoint**: Track completed vs pending todos
+
+### DevOps & Deployment
+- **Docker Support**: Containerization with multi-stage builds
+- **Docker Compose**: Easy local development setup
+- **Code Security**: CodeQL analysis and Dependabot
+- **EditorConfig**: Consistent coding styles across editors
 
 ## Project Structure
 
@@ -105,7 +130,42 @@ npm start
 
 The server will start on `http://localhost:3000` (or your configured PORT).
 
+### Docker
+
+Run the application using Docker:
+
+```bash
+# Build the Docker image
+docker build -t todo-api .
+
+# Run the container
+docker run -p 3000:3000 --env-file .env todo-api
+
+# Or use Docker Compose
+docker-compose up
+
+# Stop the container
+docker-compose down
+```
+
+Access the application at `http://localhost:3000`.
+
 ## API Documentation
+
+### Interactive Documentation
+
+Access the **Swagger UI** documentation at:
+```
+http://localhost:3000/api-docs
+```
+
+The Swagger UI provides:
+- Complete API reference with request/response examples
+- Interactive testing of all endpoints
+- Schema definitions for all data models
+- Try-it-out functionality for each endpoint
+
+### Base URL
 
 Base URL: `http://localhost:3000/api`
 
@@ -360,24 +420,59 @@ npm run format
 | `PORT` | Server port | 3000 |
 | `API_PREFIX` | API route prefix | /api |
 
+## CI/CD
+
+This project includes automated CI/CD pipelines using GitHub Actions:
+
+### Continuous Integration
+- **Automated Testing**: Runs on every push and pull request
+- **Multi-version Testing**: Tests against Node.js 16, 18, and 20
+- **Code Quality Checks**: Linting and formatting verification
+- **Security Audits**: npm audit for dependency vulnerabilities
+- **Code Coverage**: Automated coverage reports with Codecov
+
+### Security Scanning
+- **CodeQL Analysis**: Automated code security scanning
+- **Dependabot**: Automatic dependency updates
+- **Vulnerability Alerts**: Real-time security notifications
+
+### Workflows
+View the workflows in `.github/workflows/`:
+- `ci.yml` - Main CI/CD pipeline
+- `codeql.yml` - Security analysis
+
 ## Future Enhancements
 
+### Completed ✅
+- [x] Rate limiting
+- [x] API documentation with Swagger/OpenAPI
+- [x] Docker containerization
+- [x] CI/CD pipeline
+
+### Planned
 - [ ] Database integration (MongoDB, PostgreSQL)
-- [ ] User authentication and authorization
+- [ ] User authentication and authorization (JWT, OAuth)
 - [ ] Pagination for todo lists
-- [ ] Filtering and sorting
-- [ ] Rate limiting
-- [ ] API documentation with Swagger/OpenAPI
-- [ ] Docker containerization
-- [ ] CI/CD pipeline
+- [ ] Advanced filtering and sorting
+- [ ] WebSocket support for real-time updates
+- [ ] GraphQL API option
+- [ ] Caching layer (Redis)
+- [ ] Metrics and monitoring (Prometheus, Grafana)
+- [ ] Kubernetes deployment manifests
 
 ## Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+
+Quick start:
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
+
+Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
 
 ## License
 
