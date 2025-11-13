@@ -1,218 +1,392 @@
-# Todo API in TypeScript
+# Todo API
 
-A simple RESTful Todo API built with TypeScript and Express. This application provides endpoints for creating, reading, updating, and deleting Todo items. For simplicity, it uses an in-memory store (an array) to keep track of todos.
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Tech Stack](#tech-stack)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Usage](#usage)
-  - [API Endpoints](#api-endpoints)
-- [Development](#development)
-- [Build & Deployment](#build--deployment)
-- [Testing](#testing)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
-
-## Overview
-
-This project is a minimal Todo API written in a single TypeScript file (`app.ts`). It uses Express for handling HTTP requests, body-parser for parsing JSON request bodies, and uuid for generating unique identifiers. The API supports full CRUD (Create, Read, Update, Delete) operations on Todo items.
+A professional, production-ready RESTful Todo API built with TypeScript and Express. This application demonstrates best practices in Node.js development including proper project structure, error handling, validation, testing, and code quality tools.
 
 ## Features
 
-- **CRUD Operations:** Create, read, update, and delete todo items.
-- **In-Memory Data Store:** Stores todo items in an array for simplicity.
-- **Type Safety:** Written in TypeScript for type safety and improved code quality.
-- **RESTful API:** Follows REST principles with clear endpoints and HTTP status codes.
-- **Lightweight:** Minimal dependencies and setup for quick development.
+- **Full CRUD Operations**: Create, Read, Update, and Delete todos
+- **Type Safety**: Written in TypeScript with strict type checking
+- **Proper Architecture**: Organized with MVC pattern (Models, Controllers, Routes)
+- **Input Validation**: Request validation with detailed error messages
+- **Error Handling**: Centralized error handling middleware
+- **Logging**: Structured JSON logging for better observability
+- **Security**: Helmet.js for security headers, CORS support
+- **Testing**: Comprehensive test suite with Jest and Supertest
+- **Code Quality**: ESLint and Prettier for consistent code style
+- **Environment Configuration**: Dotenv for environment variables
+- **Statistics Endpoint**: Track completed vs pending todos
 
 ## Project Structure
 
 ```
 todo-api/
-├── app.ts            # Main application file with the full API implementation
-├── package.json      # Project metadata and dependencies
-├── tsconfig.json     # TypeScript compiler configuration
-└── .gitignore        # Files/folders to ignore in Git
+├── src/
+│   ├── config/           # Configuration files
+│   │   └── env.config.ts
+│   ├── controllers/      # Request handlers
+│   │   └── todo.controller.ts
+│   ├── middleware/       # Express middleware
+│   │   ├── error.middleware.ts
+│   │   ├── logger.middleware.ts
+│   │   └── validation.middleware.ts
+│   ├── models/          # Data models
+│   │   └── todo.model.ts
+│   ├── routes/          # API routes
+│   │   ├── index.ts
+│   │   └── todo.routes.ts
+│   ├── types/           # TypeScript type definitions
+│   │   ├── express.types.ts
+│   │   └── todo.types.ts
+│   ├── utils/           # Utility functions
+│   │   └── logger.ts
+│   ├── app.ts           # Express app configuration
+│   └── server.ts        # Server entry point
+├── tests/               # Test files
+│   └── todo.test.ts
+├── .env.example         # Environment variables template
+├── .eslintrc.json       # ESLint configuration
+├── .prettierrc          # Prettier configuration
+├── jest.config.js       # Jest configuration
+├── tsconfig.json        # TypeScript configuration
+└── package.json         # Project dependencies and scripts
 ```
 
-## Tech Stack
+## Prerequisites
 
-- **Language:** TypeScript
-- **Runtime:** Node.js
-- **Framework:** Express
-- **Libraries:** body-parser, uuid
-- **Build Tool:** ts-node (for development) and tsc (for compiling)
+- Node.js >= 16.0.0
+- npm >= 8.0.0
 
 ## Installation
 
-1. **Clone the Repository**
+1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/your-username/todo-api.git
-   cd todo-api
+   git clone https://github.com/UNC-GDSC/ToDo-APIs.git
+   cd ToDo-APIs
    ```
 
-2. **Install Dependencies**
-
-   Make sure you have [Node.js](https://nodejs.org/) installed. Then run:
+2. **Install dependencies**
 
    ```bash
    npm install
    ```
 
-## Configuration
+3. **Set up environment variables**
 
-This project uses default settings and does not require additional configuration. The server runs on port 3000 by default. You can change the port by setting the `PORT` environment variable.
+   ```bash
+   cp .env.example .env
+   ```
+
+   Edit `.env` file with your configuration:
+   ```env
+   NODE_ENV=development
+   PORT=3000
+   API_PREFIX=/api
+   ```
 
 ## Usage
 
-### Running the Application
+### Development Mode
 
-For development, you can use `ts-node` to run the app without compiling:
-
-```bash
-npm start
-```
-
-This will start the server on [http://localhost:3000](http://localhost:3000).
-
-### API Endpoints
-
-The following endpoints are available:
-
-- **GET `/todos`**  
-  Retrieve all todo items.  
-  **Response:**  
-  ```json
-  [
-    {
-      "id": "550e8400-e29b-41d4-a716-446655440000",
-      "title": "Buy groceries",
-      "completed": false
-    }
-  ]
-  ```
-
-- **GET `/todos/:id`**  
-  Retrieve a single todo item by its ID.  
-  **Response:**  
-  ```json
-  {
-    "id": "550e8400-e29b-41d4-a716-446655440000",
-    "title": "Buy groceries",
-    "completed": false
-  }
-  ```
-
-- **POST `/todos`**  
-  Create a new todo item.  
-  **Request Body:**  
-  ```json
-  {
-    "title": "Buy groceries"
-  }
-  ```
-  **Response:**  
-  ```json
-  {
-    "id": "newly-generated-uuid",
-    "title": "Buy groceries",
-    "completed": false
-  }
-  ```
-
-- **PUT `/todos/:id`**  
-  Update an existing todo item.  
-  **Request Body Example:**  
-  ```json
-  {
-    "title": "Buy groceries and cook dinner",
-    "completed": true
-  }
-  ```
-  **Response:**  
-  ```json
-  {
-    "id": "550e8400-e29b-41d4-a716-446655440000",
-    "title": "Buy groceries and cook dinner",
-    "completed": true
-  }
-  ```
-
-- **DELETE `/todos/:id`**  
-  Delete a todo item by its ID.  
-  **Response:**  
-  ```json
-  {
-    "id": "550e8400-e29b-41d4-a716-446655440000",
-    "title": "Buy groceries and cook dinner",
-    "completed": true
-  }
-  ```
-
-## Development
-
-For local development, use `ts-node` to run the TypeScript application without compiling:
+Run the application with auto-reload on file changes:
 
 ```bash
-npm start
+npm run dev
 ```
 
-If you prefer compiling to JavaScript, run:
+### Production Mode
+
+Build and run the compiled application:
 
 ```bash
 npm run build
+npm start
 ```
 
-Then execute the compiled JavaScript from the `dist` folder:
+The server will start on `http://localhost:3000` (or your configured PORT).
+
+## API Documentation
+
+Base URL: `http://localhost:3000/api`
+
+### Health Check
+
+**GET** `/health`
+
+Check if the API is running.
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Todo API is running",
+  "timestamp": "2025-11-13T12:00:00.000Z"
+}
+```
+
+### Todo Endpoints
+
+#### Get All Todos
+
+**GET** `/todos`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Buy groceries",
+      "description": "Milk, eggs, bread",
+      "completed": false,
+      "createdAt": "2025-11-13T12:00:00.000Z",
+      "updatedAt": "2025-11-13T12:00:00.000Z"
+    }
+  ],
+  "message": "Retrieved 1 todos"
+}
+```
+
+#### Get Todo by ID
+
+**GET** `/todos/:id`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "title": "Buy groceries",
+    "description": "Milk, eggs, bread",
+    "completed": false,
+    "createdAt": "2025-11-13T12:00:00.000Z",
+    "updatedAt": "2025-11-13T12:00:00.000Z"
+  }
+}
+```
+
+#### Create Todo
+
+**POST** `/todos`
+
+**Request Body:**
+```json
+{
+  "title": "Buy groceries",
+  "description": "Milk, eggs, bread"
+}
+```
+
+**Validation Rules:**
+- `title` (required): String, 1-200 characters
+- `description` (optional): String, max 1000 characters
+
+**Response:** (201 Created)
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "title": "Buy groceries",
+    "description": "Milk, eggs, bread",
+    "completed": false,
+    "createdAt": "2025-11-13T12:00:00.000Z",
+    "updatedAt": "2025-11-13T12:00:00.000Z"
+  },
+  "message": "Todo created successfully"
+}
+```
+
+#### Update Todo
+
+**PUT** `/todos/:id`
+
+**Request Body:**
+```json
+{
+  "title": "Buy groceries and cook dinner",
+  "description": "Updated description",
+  "completed": true
+}
+```
+
+**Validation Rules:**
+- At least one field must be provided
+- `title` (optional): String, 1-200 characters
+- `description` (optional): String, max 1000 characters
+- `completed` (optional): Boolean
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "title": "Buy groceries and cook dinner",
+    "description": "Updated description",
+    "completed": true,
+    "createdAt": "2025-11-13T12:00:00.000Z",
+    "updatedAt": "2025-11-13T12:05:00.000Z"
+  },
+  "message": "Todo updated successfully"
+}
+```
+
+#### Delete Todo
+
+**DELETE** `/todos/:id`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "title": "Buy groceries",
+    "description": "Milk, eggs, bread",
+    "completed": true,
+    "createdAt": "2025-11-13T12:00:00.000Z",
+    "updatedAt": "2025-11-13T12:05:00.000Z"
+  },
+  "message": "Todo deleted successfully"
+}
+```
+
+#### Get Statistics
+
+**GET** `/todos/stats`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "total": 10,
+    "completed": 6,
+    "pending": 4
+  }
+}
+```
+
+### Error Responses
+
+All error responses follow this format:
+
+```json
+{
+  "success": false,
+  "error": "Error message description"
+}
+```
+
+Common HTTP status codes:
+- `400` - Bad Request (validation errors)
+- `404` - Not Found
+- `500` - Internal Server Error
+
+## Development
+
+### Available Scripts
+
+- `npm run dev` - Start development server with auto-reload
+- `npm run build` - Compile TypeScript to JavaScript
+- `npm run build:clean` - Clean build directory and rebuild
+- `npm start` - Run compiled application
+- `npm test` - Run test suite with coverage
+- `npm run test:watch` - Run tests in watch mode
+- `npm run lint` - Check code for linting errors
+- `npm run lint:fix` - Fix linting errors automatically
+- `npm run format` - Format code with Prettier
+- `npm run format:check` - Check code formatting
+
+### Running Tests
 
 ```bash
-node dist/app.js
+# Run all tests with coverage
+npm test
+
+# Run tests in watch mode
+npm run test:watch
 ```
 
-## Build & Deployment
+Test coverage report will be generated in the `coverage/` directory.
 
-- **Build:**  
-  The command `npm run build` uses the TypeScript compiler (`tsc`) to compile the source code into the `dist` directory.
+### Code Quality
 
-- **Deployment:**  
-  To deploy the app, compile it with `npm run build` and deploy the contents of the `dist` folder to your Node.js hosting environment. Ensure that you set the environment variable `PORT` if you need a custom port.
+This project uses ESLint and Prettier for code quality and formatting:
 
-## Testing
+```bash
+# Check for linting issues
+npm run lint
 
-You can use tools like [Postman](https://www.postman.com/) or `curl` to test the API endpoints. Automated testing can be added using frameworks such as Mocha or Jest if required.
+# Fix linting issues
+npm run lint:fix
 
-## Troubleshooting
+# Format code
+npm run format
+```
 
-- **Server Not Starting:**  
-  Ensure that all dependencies are installed and that you are running the correct Node.js version.
-  
-- **Endpoint Not Found:**  
-  Double-check the URL and port number. Ensure the server is running on the expected port.
+## Architecture
 
-- **TypeScript Errors:**  
-  Review the error messages and adjust your code or `tsconfig.json` settings accordingly.
+### Models
+- **todo.model.ts**: In-memory data store and business logic for todos
+
+### Controllers
+- **todo.controller.ts**: Request handlers for todo operations
+
+### Routes
+- **todo.routes.ts**: Todo endpoint definitions
+- **index.ts**: Main router combining all routes
+
+### Middleware
+- **error.middleware.ts**: Centralized error handling
+- **logger.middleware.ts**: Request/response logging
+- **validation.middleware.ts**: Input validation
+
+### Types
+- **todo.types.ts**: Todo-related TypeScript interfaces
+- **express.types.ts**: Express-related TypeScript types
+
+### Configuration
+- **env.config.ts**: Environment variable management and validation
+
+## Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `NODE_ENV` | Environment (development/production) | development |
+| `PORT` | Server port | 3000 |
+| `API_PREFIX` | API route prefix | /api |
+
+## Future Enhancements
+
+- [ ] Database integration (MongoDB, PostgreSQL)
+- [ ] User authentication and authorization
+- [ ] Pagination for todo lists
+- [ ] Filtering and sorting
+- [ ] Rate limiting
+- [ ] API documentation with Swagger/OpenAPI
+- [ ] Docker containerization
+- [ ] CI/CD pipeline
 
 ## Contributing
 
-Contributions are welcome! To contribute:
-
-1. Fork the repository.
-2. Create a feature branch (e.g., `git checkout -b feature/my-new-feature`).
-3. Commit your changes with clear commit messages.
-4. Push your branch to your fork and create a pull request.
-5. Follow any additional guidelines provided in the repository.
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Author
+
+GDSC-UNC
 
 ---
 
-Enjoy using the Todo API, and feel free to extend it with persistent storage, authentication, and more advanced features!
+Built with TypeScript, Express, and best practices in mind.
