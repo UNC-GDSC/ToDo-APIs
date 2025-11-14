@@ -1,10 +1,42 @@
-# Node modules
+# Dependencies
 node_modules/
+package-lock.json
+yarn.lock
 
 # Compiled output
 dist/
+build/
+*.js
+*.d.ts
+*.js.map
+!jest.config.js
+
+# Environment variables
+.env
+.env.local
+.env.*.local
 
 # Logs
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+lerna-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+.cache/
+tmp/
+temp/
